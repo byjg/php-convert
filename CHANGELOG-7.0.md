@@ -1,8 +1,5 @@
 # Changelog - Version 7.0
 
-> **Status: in development.** This document tracks changes landing on the `7.0` branch.
-> Nothing here is released yet, and the contents may still change.
-
 ## Breaking Changes
 
 - **`FromUTF8::toIso88591Email()` was removed.** It was deprecated; use `toMimeEncodedWord()`.
@@ -28,7 +25,7 @@
   as `€`, `✓`, `“` and `–`, and the emoji `☹️` and `❤️`. A text that is not valid UTF-8 is returned
   unchanged. `onlyAscii()` therefore replaces those characters with its own `$defaultChar`:
   `onlyAscii('€5')` returns `5`, not `?5`.
-- The protected `FromUTF8::baseConversion()` was removed with the byte table it walked.
+- The protected `FromUTF8::baseConversion()` and `ToUTF8::baseConversion()` were removed with the byte tables they walked.
 - **`FromUTF8::onlyAscii()`** replaces each character with one `$defaultChar`: `onlyAscii('世界', '?')`
   returns `??`, not `??????` (it was one per byte). Tabs and line breaks are no longer removed. The
   return type is `string` instead of `?string`.
